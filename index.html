@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ODQZ College - Find your perfect college, compare programs, and plan your academic future">
+    <title>ODQZ College - College Search & Planning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #003d7a 0%, #004a99 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav .logo {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #003d7a 0%, #004a99 100%);
+            color: white;
+            padding: 80px 20px;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .search-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row input, .form-row select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #003d7a 0%, #004a99 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,61,122,0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #333;
+            font-weight: 700;
+        }
+        
+        .colleges-section {
+            background: #f5f7fa;
+        }
+        
+        .colleges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .college-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .college-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,61,122,0.15);
+        }
+        
+        .college-header {
+            background: linear-gradient(135deg, #003d7a 0%, #004a99 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .college-header h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .college-location {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        .college-info {
+            padding: 25px;
+        }
+        
+        .college-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat {
+            border-left: 3px solid #003d7a;
+            padding-left: 12px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #003d7a;
+        }
+        
+        .college-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .features-section {
+            background: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature {
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #333;
+        }
+        
+        .feature p {
+            color: #666;
+        }
+        
+        .programs-section {
+            background: #f5f7fa;
+        }
+        
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .program-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+        
+        .program-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .program-card h3 {
+            font-size: 20px;
+            color: #003d7a;
+            margin-bottom: 12px;
+        }
+        
+        .program-card p {
+            color: #666;
+        }
+        
+        .timeline-section {
+            background: white;
+        }
+        
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+        
+        .timeline-date {
+            font-weight: 700;
+            color: #003d7a;
+            font-size: 16px;
+        }
+        
+        .timeline-content h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .timeline-content p {
+            color: #666;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #003d7a 0%, #004a99 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .timeline-item {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🎓 ODQZ COLLEGE</div>
+            <ul>
+                <li><a href="#colleges">Colleges</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Find Your Perfect College</h1>
+            <p>Compare colleges, explore programs, and plan your academic future with ODQZ College</p>
+            <div class="search-form">
+                <div class="form-row">
+                    <input type="text" placeholder="College name or location">
+                    <select>
+                        <option>Study Area</option>
+                        <option>Engineering</option>
+                        <option>Business</option>
+                        <option>Sciences</option>
+                        <option>Arts & Humanities</option>
+                        <option>Health Sciences</option>
+                    </select>
+                    <select>
+                        <option>Degree Level</option>
+                        <option>Associate</option>
+                        <option>Bachelor's</option>
+                        <option>Master's</option>
+                        <option>PhD</option>
+                    </select>
+                </div>
+                <button class="btn">Search Colleges</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="colleges-section" id="colleges">
+        <div class="container">
+            <h2 class="section-title">Featured Colleges</h2>
+            <div class="colleges-grid">
+                <div class="college-card">
+                    <div class="college-header">
+                        <h3>Tech University</h3>
+                        <div class="college-location">Silicon Valley, CA</div>
+                    </div>
+                    <div class="college-info">
+                        <div class="college-stats">
+                            <div class="stat">
+                                <div class="stat-label">Acceptance</div>
+                                <div class="stat-value">15%</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-label">Avg SAT</div>
+                                <div class="stat-value">1520</div>
+                            </div>
+                        </div>
+                        <p class="college-desc">Leading institution in engineering and technology education with world-class faculty and research opportunities.</p>
+                        <a href="#" class="btn" style="font-size: 14px; padding: 10px 20px;">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="college-card">
+                    <div class="college-header">
+                        <h3>Business Institute</h3>
+                        <div class="college-location">New York, NY</div>
+                    </div>
+                    <div class="college-info">
+                        <div class="college-stats">
+                            <div class="stat">
+                                <div class="stat-label">Acceptance</div>
+                                <div class="stat-value">12%</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-label">Avg SAT</div>
+                                <div class="stat-value">1510</div>
+                            </div>
+                        </div>
+                        <p class="college-desc">Premier business school with strong connections to Fortune 500 companies and excellent career outcomes.</p>
+                        <a href="#" class="btn" style="font-size: 14px; padding: 10px 20px;">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="college-card">
+                    <div class="college-header">
+                        <h3>State University</h3>
+                        <div class="college-location">Boston, MA</div>
+                    </div>
+                    <div class="college-info">
+                        <div class="college-stats">
+                            <div class="stat">
+                                <div class="stat-label">Acceptance</div>
+                                <div class="stat-value">18%</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-label">Avg SAT</div>
+                                <div class="stat-value">1500</div>
+                            </div>
+                        </div>
+                        <p class="college-desc">Comprehensive research university with exceptional programs across science, engineering, and liberal arts.</p>
+                        <a href="#" class="btn" style="font-size: 14px; padding: 10px 20px;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Use ODQZ College</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Smart Search</h3>
+                    <p>Find colleges that match your interests, academic level, and career goals with our advanced search tools.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Compare Data</h3>
+                    <p>View detailed statistics, rankings, and key metrics to make informed decisions.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💼</div>
+                    <h3>Career Outcomes</h3>
+                    <p>Learn about graduate employment rates and career paths from each college.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📚</div>
+                    <h3>Program Details</h3>
+                    <p>Explore specific academic programs with detailed curriculum information.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="programs-section" id="programs">
+        <div class="container">
+            <h2 class="section-title">Popular Study Areas</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">⚙️</div>
+                    <h3>Engineering</h3>
+                    <p>Mechanical, electrical, civil, software, and chemical engineering programs with hands-on learning.</p>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">💼</div>
+                    <h3>Business</h3>
+                    <p>Finance, management, entrepreneurship, and accounting programs preparing leaders for global economy.</p>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">🔬</div>
+                    <h3>Sciences</h3>
+                    <p>Biology, chemistry, physics, and environmental science with research opportunities.</p>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">💻</div>
+                    <h3>Computer Science</h3>
+                    <p>AI, data science, software development, and cybersecurity programs for tech careers.</p>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">🏥</div>
+                    <h3>Health Sciences</h3>
+                    <p>Medicine, nursing, psychology, and public health programs for healthcare careers.</p>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">🎨</div>
+                    <h3>Arts & Humanities</h3>
+                    <p>Literature, history, philosophy, and fine arts with cultural and intellectual focus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">College Application Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Junior Year</div>
+                    <div class="timeline-content">
+                        <h4>Prepare & Explore</h4>
+                        <p>Research colleges, take SAT/ACT prep courses, and start building your academic profile.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Summer before Senior</div>
+                    <div class="timeline-content">
+                        <h4>Test & Visit</h4>
+                        <p>Take standardized tests, visit campuses, and begin narrowing down your college list.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Senior Fall</div>
+                    <div class="timeline-content">
+                        <h4>Apply & Finalize</h4>
+                        <p>Submit applications, write essays, and request recommendation letters from teachers.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Senior Spring</div>
+                    <div class="timeline-content">
+                        <h4>Decide & Enroll</h4>
+                        <p>Receive decisions, compare offers, and make your final college decision by May 1st.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Start Your College Search Today</h2>
+            <p>Find colleges that align with your goals and aspirations</p>
+            <a href="#colleges" class="btn">Browse Colleges</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 ODQZ College. All rights reserved.</p>
+    </footer>
+</body>
+</html>
